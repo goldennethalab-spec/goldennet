@@ -1,0 +1,2159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#1e1b4b" />
+  <title>Golden Net | غولدن نت — إدارة الشبكات والراديوس</title>
+  <style>
+    :root {
+      --bg: #f3f4f8;
+      --surface: #ffffff;
+      --surface-2: #f8f9fc;
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --primary-soft: #eef2ff;
+      --gold: #d97706;
+      --gold-soft: #fef3c7;
+      --success: #059669;
+      --success-soft: #d1fae5;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Kufi Arabic", "Tajawal", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: rgba(79, 70, 229, 0.14);
+    }
+
+    html {
+      font-size: 15px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: inherit;
+      transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 60%, #4338ca 100%);
+      color: #fff;
+      padding: 12px 14px;
+      box-shadow: 0 6px 20px rgba(30, 27, 75, 0.22);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #1e1b4b;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.35);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: #c7d2fe;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .branch-select, .top-search {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .branch-select option {
+      color: #0f172a;
+      background: #ffffff;
+    }
+
+    .top-search::placeholder {
+      color: #e0e7ff;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .pill-btn.gold {
+      background: #f59e0b;
+      color: #111827;
+      border-color: #fbbf24;
+    }
+
+    .nav-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 10px 14px 4px;
+      scrollbar-width: none;
+    }
+
+    .nav-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-tab {
+      white-space: nowrap;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #e0e7ff;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid transparent;
+    }
+
+    .nav-tab.active {
+      background: #ffffff;
+      color: #1e1b4b;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .router-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+    }
+
+    .metric-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: right;
+    }
+
+    .metric-box.clickable:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .metric-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .metric-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px;
+      box-shadow: var(--shadow);
+      text-align: right;
+      border-right: 4px solid var(--primary);
+    }
+
+    .kpi-card.gold { border-right-color: var(--gold); }
+    .kpi-card.green { border-right-color: var(--success); }
+    .kpi-card.red { border-right-color: var(--danger); }
+
+    .kpi-title {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .kpi-number {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin: 4px 0 2px;
+    }
+
+    .kpi-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-warning { background: var(--gold); color: #fff; }
+    .btn-soft { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+    .btn-sm { padding: 5px 9px; font-size: 0.78rem; border-radius: 8px; }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.86rem;
+      outline: none;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 0.84rem;
+    }
+
+    th, td {
+      padding: 10px 11px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      vertical-align: middle;
+    }
+
+    th {
+      background: var(--surface-2);
+      font-weight: 800;
+      color: #334155;
+      position: sticky;
+      top: 0;
+    }
+
+    tr:hover td {
+      background: #f8faff;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .badge.active, .badge.online, .badge.paid {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .badge.expired, .badge.offline, .badge.debt {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .badge.warn {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .sub-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    .sub-tab {
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface-2);
+      white-space: nowrap;
+    }
+
+    .sub-tab.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+
+    .stepper {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .step-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .step-chip.active {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-color: var(--primary);
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .modal-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 100;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .chart-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      background: var(--surface-2);
+      margin-top: 10px;
+    }
+
+    canvas {
+      width: 100%;
+      height: 190px;
+      display: block;
+    }
+
+    @media (max-width: 640px) {
+      html { font-size: 14px; }
+      .container { padding: 10px; }
+      .card { padding: 12px; }
+      th, td { padding: 8px; font-size: 0.78rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand">
+        <button class="brand-badge" onclick="switchTab('dashboard')" title="الرئيسية">GN</button>
+        <div>
+          <div class="brand-title">Golden Net | غولدن نت</div>
+          <div class="brand-sub" id="connectionBadge">وضع محلي جاهز • قابل للربط مع MikroTik</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <select id="branchSelect" class="branch-select" onchange="changeBranch(this.value)">
+          <option value="غولدن نت جديدة">غولدن نت جديدة</option>
+          <option value="برج المركز الرئيسي">برج المركز الرئيسي</option>
+          <option value="قطاع الشمال 90°">قطاع الشمال 90°</option>
+        </select>
+        <input id="globalSearch" class="top-search" type="search" placeholder="بحث سريع..." oninput="handleGlobalSearch(this.value)" />
+        <button class="pill-btn gold" onclick="openModal('mikrotikModal')">⚙️ ربط MikroTik</button>
+        <button class="pill-btn" onclick="openModal('backupModal')">💾 نسخة / استعادة</button>
+      </div>
+    </div>
+
+    <nav class="nav-strip" aria-label="التنقل الرئيسي">
+      <button class="nav-tab active" data-tab="dashboard" onclick="switchTab('dashboard')">📊 لوحة القيادة</button>
+      <button class="nav-tab" data-tab="subscribers" onclick="switchTab('subscribers')">👥 المشتركون</button>
+      <button class="nav-tab" data-tab="online" onclick="switchTab('online')">📡 الجلسات المتصلة</button>
+      <button class="nav-tab" data-tab="profiles" onclick="switchTab('profiles')">⚡ البروفايلات</button>
+      <button class="nav-tab" data-tab="tools" onclick="switchTab('tools')">🛠️ الأدوات والسجل</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- 1. لوحة القيادة ومراقبة الراوتر -->
+    <section id="tab-dashboard" class="section active">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🖥️ مراقبة صحة الراوتر والسيرفر (<span id="activeBranchLabel">غولدن نت جديدة</span>)</h2>
+          <div class="toolbar-group">
+            <select id="ifaceSelect" class="select" style="width:auto;" onchange="renderRouterMetrics()">
+              <option value="ether1">ether1 (WAN)</option>
+              <option value="bridge1">bridge1 (LAN)</option>
+              <option value="sfp-sfpplus1">sfp-sfpplus1</option>
+            </select>
+            <button class="btn btn-soft btn-sm" onclick="measureTraffic()">📈 قياس السرعة</button>
+            <button class="btn btn-warning btn-sm" onclick="fixClock()">🕒 إصلاح التوقيت</button>
+          </div>
+        </div>
+
+        <div class="router-grid" id="routerMetricsGrid"></div>
+      </div>
+
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">📌 ملخص الجلسات والعمليات السريعة</h3>
+          <button class="btn btn-primary btn-sm" onclick="openAddSubscriberModal()">+ إضافة مشترك جديد</button>
+        </div>
+        <div class="toolbar-group">
+          <button class="btn btn-soft btn-sm" onclick="switchTab('subscribers')">عرض جميع الحسابات</button>
+          <button class="btn btn-soft btn-sm" onclick="switchTab('online')">فتح الجلسات المتصلة</button>
+          <button class="btn btn-soft btn-sm" onclick="switchTab('profiles')">إدارة البروفايلات</button>
+          <button class="btn btn-soft btn-sm" onclick="switchTab('tools')">سجل النظام والعمليات</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. المشتركون وملف المشترك -->
+    <section id="tab-subscribers" class="section">
+      <div class="card" id="subscriberProfileView" style="display:none;"></div>
+
+      <div class="card" id="subscribersListCard">
+        <div class="card-header">
+          <h2 class="card-title">👥 قائمة المشتركين (<span id="subsCount">0</span>)</h2>
+          <div class="toolbar-group">
+            <button class="btn btn-primary btn-sm" onclick="openAddSubscriberModal()">+ إضافة حساب</button>
+            <button class="btn btn-soft btn-sm" onclick="exportSubscribersCSV()">📤 تصدير CSV</button>
+            <button class="btn btn-soft btn-sm" onclick="saveCurrentFilters()">💾 حفظ الفلاتر</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <input id="subFilterName" class="input" style="width:170px;" placeholder="فلتر الاسم / المستخدم" oninput="renderSubscribersTable()" />
+            <select id="subFilterStatus" class="select" style="width:150px;" onchange="renderSubscribersTable()">
+              <option value="all">كل الحالات</option>
+              <option value="active">فعال</option>
+              <option value="expired">منتهي الصلاحية</option>
+            </select>
+            <select id="subFilterProfile" class="select" style="width:160px;" onchange="renderSubscribersTable()">
+              <option value="all">كل البروفايلات</option>
+            </select>
+          </div>
+          <div class="toolbar-group">
+            <button class="btn btn-soft btn-sm" onclick="toggleColumn('col-phone')">رقم الجوال</button>
+            <button class="btn btn-soft btn-sm" onclick="toggleColumn('col-debt')">الديون</button>
+            <button class="btn btn-soft btn-sm" onclick="toggleColumn('col-exp')">الانتهاء</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>المشترك / المستخدم</th>
+                <th>البروفايل</th>
+                <th>الحالة</th>
+                <th class="col-phone">رقم الجوال</th>
+                <th class="col-debt">الديون</th>
+                <th class="col-exp">ينتهي في</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="subscribersTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. الجلسات المتصلة -->
+    <section id="tab-online" class="section">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📡 الجلسات المتصلة (<span id="onlineCount">0</span>)</h2>
+          <div class="toolbar-group">
+            <button class="btn btn-danger btn-sm" onclick="blockAllOnlineSessions()">⛔ منع جميع الطلبات المتصلة</button>
+            <button class="btn btn-soft btn-sm" id="autoRefreshBtn" onclick="toggleAutoRefresh()">🔄 تحديث تلقائي: تشغيل</button>
+            <button class="btn btn-soft btn-sm" onclick="saveCurrentFilters()">💾 حفظ الفلاتر</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <input id="onlineFilterIp" class="input" style="width:150px;" placeholder="بحث بالـ IP" oninput="renderOnlineTable()" />
+            <input id="onlineFilterMac" class="input" style="width:165px;" placeholder="بحث بالـ MAC" oninput="renderOnlineTable()" />
+            <input id="onlineFilterUser" class="input" style="width:155px;" placeholder="بحث بالاسم / المستخدم" oninput="renderOnlineTable()" />
+          </div>
+          <div class="toolbar-group">
+            <select id="onlinePageSize" class="select" style="width:auto;" onchange="renderOnlineTable()">
+              <option value="10">عرض 10</option>
+              <option value="25">عرض 25</option>
+              <option value="50" selected>عرض 50</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>المشترك</th>
+                <th>العنوان الفيزيائي (MAC)</th>
+                <th>عنوان الآي بي (IP)</th>
+                <th>شبكة الاتصال</th>
+                <th>الإنترفيس</th>
+                <th>الاستهلاك</th>
+                <th>مدة الجلسة</th>
+                <th>توقيت الاتصال</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="onlineTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. البروفايلات -->
+    <section id="tab-profiles" class="section">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">⚡ البروفايلات (<span id="profilesCount">0</span>)</h2>
+          <button class="btn btn-primary btn-sm" onclick="openAddProfileModal()">+ إضافة بروفايل</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الاسم</th>
+                <th>الوصف</th>
+                <th>السرعة (تحميل / رفع)</th>
+                <th>الانتهاء</th>
+                <th>السعر</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="profilesTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. الأدوات والسجل -->
+    <section id="tab-tools" class="section">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🛠️ الأدوات الميدانية وسجل العمليات</h2>
+          <div class="toolbar-group">
+            <button class="btn btn-soft btn-sm" onclick="runTroubleshoot()">🔍 البحث عن المشاكل</button>
+            <button class="btn btn-warning btn-sm" onclick="cutBroadcast()">📵 قطع البث</button>
+            <button class="btn btn-success btn-sm" onclick="openModal('whatsappModal')">💬 تكامل واتساب</button>
+          </div>
+        </div>
+        <div id="troubleshootOutput" class="metric-box">جاهز لفحص الشبكة، الجلسات، واتصال السيرفر في أي وقت.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">📜 سجل النظام والعمليات</h3>
+          <button class="btn btn-soft btn-sm" onclick="clearLogs()">مسح السجل</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الوقت</th>
+                <th>النوع</th>
+                <th>التفاصيل</th>
+              </tr>
+            </thead>
+            <tbody id="logsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- نافذة إضافة مشترك (4 خطوات) -->
+  <div id="addSubModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title">➕ إضافة حساب مشترك جديد</h3>
+        <button class="btn btn-soft btn-sm" onclick="closeModal('addSubModal')">✕</button>
+      </div>
+
+      <div class="stepper">
+        <button class="step-chip active" id="subStepChip1" onclick="setSubStep(1)">1. المعلومات الشخصية</button>
+        <button class="step-chip" id="subStepChip2" onclick="setSubStep(2)">2. تفاصيل الحساب</button>
+        <button class="step-chip" id="subStepChip3" onclick="setSubStep(3)">3. IP و Port</button>
+        <button class="step-chip" id="subStepChip4" onclick="setSubStep(4)">4. معلومات أخرى</button>
+      </div>
+
+      <div id="subStep1" class="form-grid">
+        <div>
+          <label class="field-label">الاسم الكامل *</label>
+          <input id="newSubName" class="input" placeholder="مثال: ياسر مجنو" />
+        </div>
+        <div>
+          <label class="field-label">رقم الجوال</label>
+          <input id="newSubPhone" class="input" placeholder="+9639..." />
+        </div>
+        <div>
+          <label class="field-label">الرقم الوطني</label>
+          <input id="newSubNationalId" class="input" placeholder="اختياري" />
+        </div>
+        <div>
+          <label class="field-label">العنوان / الحي</label>
+          <input id="newSubAddress" class="input" placeholder="المدينة / الحي / الشارع" />
+        </div>
+      </div>
+
+      <div id="subStep2" class="form-grid" style="display:none;">
+        <div>
+          <label class="field-label">اسم المستخدم *</label>
+          <input id="newSubUser" class="input" placeholder="مثال: a.rehawy" />
+        </div>
+        <div>
+          <label class="field-label">كلمة المرور *</label>
+          <input id="newSubPass" class="input" value="123456" />
+        </div>
+        <div>
+          <label class="field-label">البروفايل</label>
+          <select id="newSubProfile" class="select"></select>
+        </div>
+        <div>
+          <label class="field-label">ملاحظات</label>
+          <input id="newSubNotes" class="input" placeholder="ملاحظة إضافية" />
+        </div>
+      </div>
+
+      <div id="subStep3" class="form-grid" style="display:none;">
+        <div>
+          <label class="field-label">عنوان IP ثابت (اختياري)</label>
+          <input id="newSubIp" class="input" placeholder="مثال: 172.17.3.241" />
+        </div>
+        <div>
+          <label class="field-label">منفذ / بورت الاتصال</label>
+          <input id="newSubPort" class="input" placeholder="مثال: bridge1 / sector-90" />
+        </div>
+      </div>
+
+      <div id="subStep4" class="form-grid" style="display:none;">
+        <div>
+          <label class="field-label">ينتهي في</label>
+          <input id="newSubExp" type="date" class="input" />
+        </div>
+        <div>
+          <label class="field-label">السعر ($)</label>
+          <input id="newSubPrice" type="number" class="input" value="12" />
+        </div>
+        <div>
+          <label class="field-label">حالة الدفع الأولية</label>
+          <select id="newSubPayStatus" class="select">
+            <option value="paid">مدفوع</option>
+            <option value="debt">دين</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button class="btn btn-soft" id="subPrevBtn" onclick="prevSubStep()">السابق</button>
+        <button class="btn btn-primary" id="subNextBtn" onclick="nextSubStep()">التالي</button>
+        <button class="btn btn-success" id="subSaveBtn" style="display:none;" onclick="saveNewSubscriber()">✓ حفظ المشترك</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة تعديل تفاصيل الحساب -->
+  <div id="editSubModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title">✏️ تعديل تفاصيل الحساب</h3>
+        <button class="btn btn-soft btn-sm" onclick="closeModal('editSubModal')">✕</button>
+      </div>
+      <div class="form-grid">
+        <div>
+          <label class="field-label">اسم المستخدم</label>
+          <input id="editSubUser" class="input" />
+        </div>
+        <div>
+          <label class="field-label">كلمة المرور</label>
+          <input id="editSubPass" class="input" />
+        </div>
+        <div>
+          <label class="field-label">البروفايل</label>
+          <select id="editSubProfile" class="select"></select>
+        </div>
+        <div>
+          <label class="field-label">ينتهي في</label>
+          <input id="editSubExp" type="date" class="input" />
+        </div>
+        <div>
+          <label class="field-label">عنوان IP</label>
+          <input id="editSubIp" class="input" />
+        </div>
+        <div>
+          <label class="field-label">عدد الأجهزة المسموحة</label>
+          <input id="editSubDevices" type="number" class="input" min="1" value="1" />
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-soft" onclick="closeModal('editSubModal')">إلغاء</button>
+        <button class="btn btn-primary" onclick="saveEditedSubscriber()">إرسال وحفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة تجديد الاشتراك -->
+  <div id="renewModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title">🔄 تجديد الاشتراك</h3>
+        <button class="btn btn-soft btn-sm" onclick="closeModal('renewModal')">✕</button>
+      </div>
+      <div class="form-grid">
+        <div>
+          <label class="field-label">البروفايل</label>
+          <select id="renewProfile" class="select"></select>
+        </div>
+        <div>
+          <label class="field-label">عدد الأشهر / المدد</label>
+          <input id="renewMonths" type="number" class="input" min="1" value="1" oninput="updateRenewAmount()" />
+        </div>
+        <div>
+          <label class="field-label">السعر ($)</label>
+          <input id="renewPrice" type="number" class="input" value="12" oninput="updateRenewAmount()" />
+        </div>
+        <div>
+          <label class="field-label">الخصم ($)</label>
+          <input id="renewDiscount" type="number" class="input" value="0" oninput="updateRenewAmount()" />
+        </div>
+        <div>
+          <label class="field-label">المبلغ المدفوع ($)</label>
+          <input id="renewPaid" type="number" class="input" value="12" />
+        </div>
+        <div>
+          <label class="field-label">حالة الدفع</label>
+          <select id="renewPayState" class="select">
+            <option value="paid">مدفوع</option>
+            <option value="unpaid">غير مدفوع (دين)</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-soft" onclick="closeModal('renewModal')">إلغاء</button>
+        <button class="btn btn-success" onclick="confirmRenew()">تأكيد التجديد</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة تغيير السرعة مؤقتاً -->
+  <div id="tempSpeedModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title">⚡ تغيير السرعة مؤقتاً</h3>
+        <button class="btn btn-soft btn-sm" onclick="closeModal('tempSpeedModal')">✕</button>
+      </div>
+      <div class="form-grid">
+        <div>
+          <label class="field-label">المدة (ساعة)</label>
+          <input id="tempHours" type="number" class="input" min="1" value="1" />
+        </div>
+        <div>
+          <label class="field-label">سرعة التحميل (Mbps)</label>
+          <input id="tempDown" type="number" class="input" min="1" value="10" />
+        </div>
+        <div>
+          <label class="field-label">سرعة الرفع (Mbps)</label>
+          <input id="tempUp" type="number" class="input" min="1" value="5" />
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-soft" onclick="closeModal('tempSpeedModal')">إلغاء</button>
+        <button class="btn btn-primary" onclick="applyTempSpeed()">تطبيق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة إضافة بروفايل (3 خطوات) -->
+  <div id="addProfileModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title">⚡ إضافة بروفايل جديد</h3>
+        <button class="btn btn-soft btn-sm" onclick="closeModal('addProfileModal')">✕</button>
+      </div>
+      <div class="stepper">
+        <button class="step-chip active" id="profStepChip1" onclick="setProfStep(1)">1. معلومات عامة</button>
+        <button class="step-chip" id="profStepChip2" onclick="setProfStep(2)">2. تفاصيل البروفايل</button>
+        <button class="step-chip" id="profStepChip3" onclick="setProfStep(3)">3. معلومات أخرى</button>
+      </div>
+
+      <div id="profStep1" class="form-grid">
+        <div>
+          <label class="field-label">اسم البروفايل *</label>
+          <input id="newProfName" class="input" placeholder="مثال: GOLDEN5M" />
+        </div>
+        <div>
+          <label class="field-label">الوصف</label>
+          <input id="newProfDesc" class="input" placeholder="سرعة 5 ميجا شهرية" />
+        </div>
+        <div>
+          <label class="field-label">السعر ($)</label>
+          <input id="newProfPrice" type="number" class="input" value="18" />
+        </div>
+      </div>
+
+      <div id="profStep2" class="form-grid" style="display:none;">
+        <div>
+          <label class="field-label">سرعة التحميل (Mbps)</label>
+          <input id="newProfDown" type="number" class="input" value="5" />
+        </div>
+        <div>
+          <label class="field-label">سرعة الرفع (Mbps)</label>
+          <input id="newProfUp" type="number" class="input" value="5" />
+        </div>
+        <div>
+          <label class="field-label">مدة الانتهاء (أيام)</label>
+          <input id="newProfDays" type="number" class="input" value="30" />
+        </div>
+      </div>
+
+      <div id="profStep3" class="form-grid" style="display:none;">
+        <div>
+          <label class="field-label">IP Pool</label>
+          <input id="newProfPool" class="input" value="pool-pppoe" />
+        </div>
+        <div>
+          <label class="field-label">النوع</label>
+          <select id="newProfType" class="select">
+            <option value="غير تشاركي">غير تشاركي</option>
+            <option value="تشاركي">تشاركي</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button class="btn btn-soft" onclick="closeModal('addProfileModal')">إلغاء</button>
+        <button class="btn btn-success" onclick="saveNewProfile()">✓ حفظ البروفايل</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة إعدادات MikroTik API -->
+  <div id="mikrotikModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title">⚙️ إعدادات الربط مع سيرفر MikroTik</h3>
+        <button class="btn btn-soft btn-sm" onclick="closeModal('mikrotikModal')">✕</button>
+      </div>
+      <p style="font-size:0.82rem;color:var(--muted);margin-top:0;">
+        أدخل رابط السيرفر الوسيط (Backend API) المتصل بـ MikroTik RouterOS لسحب الـ IP والجلسات وحالة الراوتر مباشرة.
+      </p>
+      <div class="form-grid">
+        <div>
+          <label class="field-label">رابط Backend API</label>
+          <input id="mtApiUrl" class="input" placeholder="https://api.example.com" />
+        </div>
+        <div>
+          <label class="field-label">عنوان الراوتر / VPN IP</label>
+          <input id="mtHost" class="input" placeholder="10.10.10.1 أو domain.ddns.net" />
+        </div>
+        <div>
+          <label class="field-label">منفذ API</label>
+          <input id="mtPort" type="number" class="input" value="8728" />
+        </div>
+        <div>
+          <label class="field-label">اسم مستخدم API</label>
+          <input id="mtUser" class="input" placeholder="api-admin" />
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-soft" onclick="testMikrotikConnection()">🔌 اختبار الاتصال</button>
+        <button class="btn btn-primary" onclick="saveMikrotikSettings()">حفظ الإعدادات</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة النسخ الاحتياطي والاستعادة -->
+  <div id="backupModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title">💾 نسخة احتياطية واستعادة (JSON)</h3>
+        <button class="btn btn-soft btn-sm" onclick="closeModal('backupModal')">✕</button>
+      </div>
+      <p style="font-size:0.82rem;color:var(--muted);margin-top:0;">
+        احفظ نسخة احتياطية من بيانات المشتركين والبروفايلات والسجلات قبل أي تحديث أو مسح لبيانات المتصفح.
+      </p>
+      <div class="toolbar-group">
+        <button class="btn btn-success" onclick="exportBackupJSON()">⬇️ تصدير نسخة JSON</button>
+        <label class="btn btn-soft" style="cursor:pointer;">
+          ⬆️ استيراد ملف JSON
+          <input type="file" accept=".json,application/json" style="display:none;" onchange="importBackupJSON(event)" />
+        </label>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-soft" onclick="closeModal('backupModal')">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة تكامل واتساب -->
+  <div id="whatsappModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title">💬 إرسال تنبيه واتساب للمشترك</h3>
+        <button class="btn btn-soft btn-sm" onclick="closeModal('whatsappModal')">✕</button>
+      </div>
+      <div class="form-grid">
+        <div>
+          <label class="field-label">رقم الجوال</label>
+          <input id="waPhone" class="input" placeholder="+9639..." />
+        </div>
+        <div>
+          <label class="field-label">نص الرسالة</label>
+          <textarea id="waMessage" class="textarea" rows="3">عزيزي المشترك، نود تذكيركم بموعد تجديد اشتراككم في شبكة غولدن نت.</textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-soft" onclick="closeModal('whatsappModal')">إلغاء</button>
+        <button class="btn btn-success" onclick="sendWhatsappAlert()">إرسال عبر واتساب</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'golden_net_app_v2';
+
+    const defaultState = {
+      branch: 'غولدن نت جديدة',
+      mikrotik: { apiUrl: '', host: '172.17.2.1', port: 8728, user: 'api-user', connected: false },
+      router: {
+        cpu: '18%',
+        temp: '44°C',
+        voltage: '24.2V',
+        model: 'MikroTik RB2011 / CCR',
+        version: '7.16',
+        uptime: '14d 08h 22m',
+        storage: '68% Free',
+        clock: '2026-12-04 14:26:00',
+        rxMbps: 42.6,
+        txMbps: 19.4
+      },
+      profiles: [
+        { id: 1, name: 'GOLDEN2M', desc: 'سرعة قياسية شهرية', down: 2, up: 2, days: 30, price: 12, pool: 'pool-pppoe', type: 'غير تشاركي' },
+        { id: 2, name: '1000M', desc: 'سرعة فائقة للشركات', down: 1000, up: 1000, days: 30, price: 120, pool: 'pool-corp', type: 'غير تشاركي' },
+        { id: 3, name: '100GB', desc: 'حزمة بيانات محددة', down: 10, up: 10, days: 2, price: 5, pool: 'pool-pppoe', type: 'تشاركي' },
+        { id: 4, name: '100M-POE', desc: 'بروفايل بورت POE', down: 100, up: 100, days: 30, price: 35, pool: 'pool-poe', type: 'غير تشاركي' }
+      ],
+      subscribers: [
+        {
+          id: 1,
+          name: 'ياسر مجنو',
+          username: 'mjno',
+          password: '••••••',
+          phone: '+963945050259',
+          address: 'حلب - حي راقي',
+          profile: 'GOLDEN2M',
+          status: 'active',
+          expires: '2027-01-04',
+          ip: '172.17.3.241',
+          mac: '30:07:5C:38:BF:05',
+          balance: 0,
+          debt: 12,
+          devices: 1,
+          invoices: [
+            { id: 'INV-1042', profile: 'GOLDEN2M', amount: 12, paid: 0, state: 'debt', date: '2026-12-04' }
+          ],
+          sessions: [
+            { mac: '30:07:5C:38:BF:05', ip: '172.17.3.241', nas: 'server3', iface: 'bridge1', usage: '1.1 GB / 834 MB', duration: '4h 8m', start: '2026-12-04 04:20', end: '2026-12-04 08:23' }
+          ],
+          notifications: [
+            { title: 'تم تجديد الحساب', body: 'تم تجديد حسابك باستخدام البروفايل GOLDEN2M', type: 'تجديد حساب', sender: 'admin@goldennet', state: 'جديد', date: '2026-12-04 01:14' }
+          ]
+        },
+        {
+          id: 2,
+          name: 'أحمد رحوي',
+          username: 'a.rehawy',
+          password: 'smart',
+          phone: '+963938870826',
+          address: 'حلب - المدينة',
+          profile: 'GOLDEN2M',
+          status: 'active',
+          expires: '2026-12-05',
+          ip: '172.17.2.101',
+          mac: 'BC:62:CE:D4:7C:91',
+          balance: 0,
+          debt: 0,
+          devices: 1,
+          invoices: [
+            { id: 'INV-1041', profile: 'GOLDEN2M', amount: 12, paid: 12, state: 'paid', date: '2026-11-05' }
+          ],
+          sessions: [
+            { mac: 'BC:62:CE:D4:7C:91', ip: '172.17.2.101', nas: 'server3', iface: 'bridge1', usage: '613 KB / 1.7 KB', duration: '12m', start: '2026-12-04 14:05', end: 'متصل' }
+          ],
+          notifications: []
+        }
+      ],
+      onlineSessions: [
+        { user: 'a.rehawy', mac: '30:07:5C:38:BF:05', ip: '172.17.3.241', nas: 'server3', iface: 'bridge1', usage: '4.4 GB / 579.5 MB', duration: '4h 20m', start: '2026-12-04 14:17' },
+        { user: 'mjno', mac: 'BC:62:CE:D4:7C:91', ip: '172.17.3.88', nas: 'server3', iface: 'bridge1', usage: '613 KB / 1.7 KB', duration: '12m', start: '2026-12-04 14:17' },
+        { user: 'sub_north_14', mac: '30:07:5C:A7:75:20', ip: '172.17.3.47', nas: 'server3', iface: 'bridge1', usage: '2.4 GB / 149.2 MB', duration: '2h', start: '2026-12-04 14:17' },
+        { user: 'sub_center_09', mac: '14:40:67:EC:5E:3A', ip: '172.17.3.60', nas: 'server3', iface: 'bridge1', usage: '224.0 KB / 3.1 KB', duration: '18m', start: '2026-12-04 14:17' }
+      ],
+      logs: [
+        { time: '2026-12-04 14:20', type: 'النظام', detail: 'تم تحميل واجهة غولدن نت بنجاح وتفعيل النسخ الاحتياطي JSON.' }
+      ],
+      selectedSubscriberId: null,
+      activeSubTab: 'subscription',
+      subStep: 1
+    };
+
+    let state = loadState();
+    let autoRefreshTimer = null;
+    let speedChartTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        return { ...structuredClone(defaultState), ...JSON.parse(raw) };
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('تعذر الحفظ في التخزين المحلي:', e);
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function addLog(type, detail) {
+      const now = new Date().toISOString().slice(0, 16).replace('T', ' ');
+      state.logs.unshift({ time: now, type, detail });
+      if (state.logs.length > 80) state.logs.pop();
+      saveState();
+      renderLogs();
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+      document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === 'tab-' + tabName));
+      if (tabName === 'subscribers') {
+        closeSubscriberProfile();
+        renderSubscribersTable();
+      } else if (tabName === 'online') {
+        renderOnlineTable();
+      } else if (tabName === 'profiles') {
+        renderProfilesTable();
+      } else if (tabName === 'tools') {
+        renderLogs();
+      } else if (tabName === 'dashboard') {
+        renderDashboard();
+      }
+    }
+
+    function changeBranch(val) {
+      state.branch = val;
+      document.getElementById('activeBranchLabel').textContent = val;
+      addLog('الفرع', `تم التبديل إلى الفرع: ${val}`);
+      saveState();
+      renderRouterMetrics();
+    }
+
+    function handleGlobalSearch(q) {
+      const query = q.trim().toLowerCase();
+      if (!query) return;
+      const found = state.subscribers.find(s =>
+        s.name.toLowerCase().includes(query) ||
+        s.username.toLowerCase().includes(query) ||
+        (s.ip && s.ip.includes(query))
+      );
+      if (found) {
+        switchTab('subscribers');
+        openSubscriberProfile(found.id);
+      }
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function renderRouterMetrics() {
+      const iface = document.getElementById('ifaceSelect')?.value || 'ether1';
+      const r = state.router;
+      const items = [
+        { label: 'المعالج (CPU)', val: r.cpu, tab: 'tools' },
+        { label: 'الحرارة', val: r.temp, tab: 'tools' },
+        { label: 'الفولت', val: r.voltage, tab: 'tools' },
+        { label: `السرعة (${iface})`, val: `↓ ${r.rxMbps}M / ↑ ${r.txMbps}M`, tab: 'online' },
+        { label: 'مدة التشغيل', val: r.uptime, tab: 'dashboard' },
+        { label: 'التخزين', val: r.storage, tab: 'tools' },
+        { label: 'توقيت السيرفر', val: r.clock, tab: 'tools' },
+        { label: 'الموديل / الإصدار', val: `${r.model} (${r.version})`, tab: 'tools' }
+      ];
+      document.getElementById('routerMetricsGrid').innerHTML = items.map(it => `
+        <button class="metric-box clickable" onclick="switchTab('${it.tab}')">
+          <div class="metric-label">${it.label}</div>
+          <div class="metric-val">${it.val}</div>
+        </button>
+      `).join('');
+    }
+
+    function measureTraffic() {
+      state.router.rxMbps = (25 + Math.random() * 55).toFixed(1);
+      state.router.txMbps = (10 + Math.random() * 30).toFixed(1);
+      renderRouterMetrics();
+      addLog('السرعة', `تم قياس حركة المنفذ: تحميل ${state.router.rxMbps} Mbps ورفع ${state.router.txMbps} Mbps.`);
+      showToast('تم تحديث قياس السرعة');
+    }
+
+    function fixClock() {
+      const now = new Date().toISOString().slice(0, 19).replace('T', ' ');
+      state.router.clock = now;
+      saveState();
+      renderRouterMetrics();
+      addLog('التوقيت', `تمت مزامنة توقيت الراوتر إلى ${now}`);
+      showToast('تم إصلاح ومزامنة التوقيت');
+    }
+
+    function renderDashboard() {
+      renderRouterMetrics();
+      const totalSubs = state.subscribers.length;
+      const activeSubs = state.subscribers.filter(s => s.status === 'active').length;
+      const expiredSubs = totalSubs - activeSubs;
+      const totalDebt = state.subscribers.reduce((acc, s) => acc + Number(s.debt || 0), 0);
+      const kpis = [
+        { title: 'إجمالي الحسابات', num: totalSubs, sub: `فعال: ${activeSubs} • منتهي: ${expiredSubs}`, cls: '', tab: 'subscribers' },
+        { title: 'الجلسات المتصلة', num: state.onlineSessions.length, sub: 'اضغط لعرض الجلسات الحية', cls: 'green', tab: 'online' },
+        { title: 'البروفايلات', num: state.profiles.length, sub: 'السرعات والباقات النشطة', cls: 'gold', tab: 'profiles' },
+        { title: 'إجمالي الديون ($)', num: totalDebt, sub: 'مستحقات غير مسددة', cls: 'red', tab: 'subscribers' }
+      ];
+      document.getElementById('kpiGrid').innerHTML = kpis.map(k => `
+        <button class="kpi-card ${k.cls}" onclick="switchTab('${k.tab}')">
+          <div class="kpi-title">${k.title}</div>
+          <div class="kpi-number">${k.num}</div>
+          <div class="kpi-sub">${k.sub}</div>
+        </button>
+      `).join('');
+    }
+
+    function populateProfileSelects() {
+      const opts = state.profiles.map(p => `<option value="${p.name}">${p.name} (${p.down}/${p.up} Mbps)</option>`).join('');
+      ['newSubProfile', 'editSubProfile', 'renewProfile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = opts;
+      });
+      const filterEl = document.getElementById('subFilterProfile');
+      if (filterEl) {
+        const cur = filterEl.value;
+        filterEl.innerHTML = '<option value="all">كل البروفايلات</option>' + opts;
+        filterEl.value = cur || 'all';
+      }
+    }
+
+    function renderSubscribersTable() {
+      populateProfileSelects();
+      const nameQ = (document.getElementById('subFilterName')?.value || '').trim().toLowerCase();
+      const statusQ = document.getElementById('subFilterStatus')?.value || 'all';
+      const profQ = document.getElementById('subFilterProfile')?.value || 'all';
+
+      const list = state.subscribers.filter(s => {
+        const matchName = !nameQ || s.name.toLowerCase().includes(nameQ) || s.username.toLowerCase().includes(nameQ) || (s.ip && s.ip.includes(nameQ));
+        const matchStatus = statusQ === 'all' || s.status === statusQ;
+        const matchProf = profQ === 'all' || s.profile === profQ;
+        return matchName && matchStatus && matchProf;
+      });
+
+      document.getElementById('subsCount').textContent = list.length;
+      document.getElementById('subscribersTbody').innerHTML = list.map(s => `
+        <tr>
+          <td>
+            <button style="font-weight:800;color:var(--primary-dark);text-align:right;" onclick="openSubscriberProfile(${s.id})">${s.name}</button>
+            <div style="font-size:0.75rem;color:var(--muted);">@${s.username} • ${s.ip || 'بدون IP'}</div>
+          </td>
+          <td><span class="badge warn">${s.profile}</span></td>
+          <td><span class="badge ${s.status === 'active' ? 'active' : 'expired'}">${s.status === 'active' ? 'فعال' : 'منتهي الصلاحية'}</span></td>
+          <td class="col-phone">${s.phone || '-'}</td>
+          <td class="col-debt">${s.debt || 0}$</td>
+          <td class="col-exp">${s.expires || '-'}</td>
+          <td>
+            <div class="toolbar-group">
+              <button class="btn btn-primary btn-sm" onclick="openSubscriberProfile(${s.id})">فتح الملف</button>
+              <button class="btn btn-success btn-sm" onclick="openRenewModal(${s.id})">تجديد</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteSubscriber(${s.id})">حذف</button>
+            </div>
+          </td>
+        </tr>
+      `).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--muted);">لا توجد نتائج مطابقة</td></tr>';
+    }
+
+    function toggleColumn(cls) {
+      document.querySelectorAll('.' + cls).forEach(el => {
+        el.style.display = el.style.display === 'none' ? '' : 'none';
+      });
+    }
+
+    function openAddSubscriberModal() {
+      populateProfileSelects();
+      setSubStep(1);
+      openModal('addSubModal');
+    }
+
+    function setSubStep(step) {
+      state.subStep = step;
+      [1, 2, 3, 4].forEach(n => {
+        document.getElementById('subStep' + n).style.display = n === step ? 'grid' : 'none';
+        document.getElementById('subStepChip' + n).classList.toggle('active', n === step);
+      });
+      document.getElementById('subPrevBtn').style.display = step > 1 ? 'inline-flex' : 'none';
+      document.getElementById('subNextBtn').style.display = step < 4 ? 'inline-flex' : 'none';
+      document.getElementById('subSaveBtn').style.display = step === 4 ? 'inline-flex' : 'none';
+    }
+
+    function nextSubStep() {
+      if (state.subStep < 4) setSubStep(state.subStep + 1);
+    }
+
+    function prevSubStep() {
+      if (state.subStep > 1) setSubStep(state.subStep - 1);
+    }
+
+    function saveNewSubscriber() {
+      const name = document.getElementById('newSubName').value.trim();
+      const username = document.getElementById('newSubUser').value.trim();
+      if (!name || !username) {
+        showToast('يرجى إدخال الاسم الكامل واسم المستخدم');
+        return;
+      }
+      const price = Number(document.getElementById('newSubPrice').value || 12);
+      const payStatus = document.getElementById('newSubPayStatus').value;
+      const newSub = {
+        id: Date.now(),
+        name,
+        username,
+        password: document.getElementById('newSubPass').value || '123456',
+        phone: document.getElementById('newSubPhone').value.trim(),
+        address: document.getElementById('newSubAddress').value.trim(),
+        profile: document.getElementById('newSubProfile').value || 'GOLDEN2M',
+        status: 'active',
+        expires: document.getElementById('newSubExp').value || '2027-01-04',
+        ip: document.getElementById('newSubIp').value.trim() || '172.17.3.150',
+        mac: '00:11:22:33:44:55',
+        balance: 0,
+        debt: payStatus === 'debt' ? price : 0,
+        devices: 1,
+        invoices: [{ id: 'INV-' + Math.floor(1000 + Math.random() * 9000), profile: document.getElementById('newSubProfile').value, amount: price, paid: payStatus === 'paid' ? price : 0, state: payStatus, date: new Date().toISOString().slice(0, 10) }],
+        sessions: [],
+        notifications: []
+      };
+      state.subscribers.unshift(newSub);
+      saveState();
+      closeModal('addSubModal');
+      renderSubscribersTable();
+      renderDashboard();
+      addLog('مشترك جديد', `تمت إضافة المشترك ${name} (${username}).`);
+      showToast('تمت إضافة المشترك بنجاح');
+    }
+
+    function deleteSubscriber(id) {
+      const sub = state.subscribers.find(s => s.id === id);
+      if (!sub) return;
+      state.subscribers = state.subscribers.filter(s => s.id !== id);
+      saveState();
+      closeSubscriberProfile();
+      renderSubscribersTable();
+      renderDashboard();
+      addLog('حذف مشترك', `تم حذف المشترك ${sub.name} (${sub.username}).`);
+      showToast('تم حذف المشترك');
+    }
+
+    function openSubscriberProfile(id) {
+      state.selectedSubscriberId = id;
+      state.activeSubTab = 'subscription';
+      document.getElementById('subscribersListCard').style.display = 'none';
+      const view = document.getElementById('subscriberProfileView');
+      view.style.display = 'block';
+      renderSubscriberProfile();
+    }
+
+    function closeSubscriberProfile() {
+      state.selectedSubscriberId = null;
+      document.getElementById('subscriberProfileView').style.display = 'none';
+      document.getElementById('subscribersListCard').style.display = 'block';
+      clearInterval(speedChartTimer);
+    }
+
+    function setSubTab(tab) {
+      state.activeSubTab = tab;
+      renderSubscriberProfile();
+    }
+
+    function renderSubscriberProfile() {
+      const sub = state.subscribers.find(s => s.id === state.selectedSubscriberId);
+      if (!sub) return closeSubscriberProfile();
+
+      const view = document.getElementById('subscriberProfileView');
+      view.innerHTML = `
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">👤 ${sub.name} <span class="badge ${sub.status === 'active' ? 'active' : 'expired'}">${sub.status === 'active' ? 'متصل / فعال' : 'منتهي'}</span></h2>
+            <div style="font-size:0.82rem;color:var(--muted);">المستخدم: <strong>${sub.username}</strong> • البروفايل: <strong>${sub.profile}</strong> • ينتهي في: <strong>${sub.expires}</strong> • الجوال: <strong>${sub.phone || '-'}</strong></div>
+          </div>
+          <div class="toolbar-group">
+            <button class="btn btn-soft btn-sm" onclick="printContract(${sub.id})">🖨️ طباعة عقد الاشتراك</button>
+            <button class="btn btn-soft btn-sm" onclick="closeSubscriberProfile()">← العودة للقائمة</button>
+          </div>
+        </div>
+
+        <div class="action-grid">
+          <button class="btn btn-primary btn-sm" onclick="openEditSubModal(${sub.id})">✏️ تعديل تفاصيل الحساب</button>
+          <button class="btn btn-success btn-sm" onclick="openRenewModal(${sub.id})">🔄 تجديد الاشتراك</button>
+          <button class="btn btn-warning btn-sm" onclick="openTempSpeedModal(${sub.id})">⚡ تغيير السرعة مؤقتاً</button>
+          <button class="btn btn-danger btn-sm" onclick="disconnectSubscriber(${sub.id})">✂️ قطع الاتصال</button>
+        </div>
+
+        <div class="sub-tabs">
+          <button class="sub-tab ${state.activeSubTab === 'subscription' ? 'active' : ''}" onclick="setSubTab('subscription')">الاشتراك</button>
+          <button class="sub-tab ${state.activeSubTab === 'invoices' ? 'active' : ''}" onclick="setSubTab('invoices')">الفواتير (${sub.invoices.length})</button>
+          <button class="sub-tab ${state.activeSubTab === 'sessions' ? 'active' : ''}" onclick="setSubTab('sessions')">الجلسات (${sub.sessions.length})</button>
+          <button class="sub-tab ${state.activeSubTab === 'usage' ? 'active' : ''}" onclick="setSubTab('usage')">الاستهلاك والسرعة</button>
+          <button class="sub-tab ${state.activeSubTab === 'notifications' ? 'active' : ''}" onclick="setSubTab('notifications')">الإشعارات (${sub.notifications.length})</button>
+        </div>
+
+        <div id="subTabContent"></div>
+      `;
+
+      renderSubTabContent(sub);
+    }
+
+    function renderSubTabContent(sub) {
+      clearInterval(speedChartTimer);
+      const box = document.getElementById('subTabContent');
+      if (state.activeSubTab === 'subscription') {
+        box.innerHTML = `
+          <div class="router-grid">
+            <div class="metric-box"><div class="metric-label">عنوان IP</div><div class="metric-val">${sub.ip || 'غير محدد'}</div></div>
+            <div class="metric-box"><div class="metric-label">العنوان الفيزيائي MAC</div><div class="metric-val">${sub.mac || '-'}</div></div>
+            <div class="metric-box"><div class="metric-label">الرصيد الحالي</div><div class="metric-val">${sub.balance || 0}$</div></div>
+            <div class="metric-box"><div class="metric-label">الديون المستحقة</div><div class="metric-val">${sub.debt || 0}$</div></div>
+          </div>
+        `;
+      } else if (state.activeSubTab === 'invoices') {
+        box.innerHTML = `
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <button class="btn btn-success btn-sm" onclick="adjustBalance(${sub.id}, 'deposit')">+ إيداع 10$</button>
+              <button class="btn btn-danger btn-sm" onclick="adjustBalance(${sub.id}, 'withdraw')">- سحب 10$</button>
+            </div>
+            <div class="metric-box" style="padding:6px 12px;">الرصيد الحالي: <strong>${sub.balance || 0}$</strong> • الديون: <strong>${sub.debt || 0}$</strong></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>رقم الفاتورة</th><th>البروفايل</th><th>المبلغ</th><th>المدفوع</th><th>الحالة</th><th>التاريخ</th></tr></thead>
+              <tbody>
+                ${sub.invoices.map(inv => `
+                  <tr>
+                    <td>${inv.id}</td>
+                    <td>${inv.profile}</td>
+                    <td>${inv.amount}$</td>
+                    <td>${inv.paid}$</td>
+                    <td><span class="badge ${inv.state === 'paid' ? 'paid' : 'debt'}">${inv.state === 'paid' ? 'مدفوع' : 'دين'}</span></td>
+                    <td>${inv.date}</td>
+                  </tr>
+                `).join('') || '<tr><td colspan="6" style="text-align:center;">لا توجد فواتير</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (state.activeSubTab === 'sessions') {
+        box.innerHTML = `
+          <div class="toolbar">
+            <button class="btn btn-danger btn-sm" onclick="clearSubscriberSessions(${sub.id})">🗑️ حذف جميع الجلسات</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>MAC</th><th>IP</th><th>شبكة الاتصال</th><th>الإنترفيس</th><th>الاستهلاك</th><th>المدة</th><th>الاتصال</th><th>قطع الاتصال</th></tr></thead>
+              <tbody>
+                ${sub.sessions.map(ses => `
+                  <tr>
+                    <td>${ses.mac}</td>
+                    <td>${ses.ip}</td>
+                    <td>${ses.nas}</td>
+                    <td>${ses.iface}</td>
+                    <td>${ses.usage}</td>
+                    <td>${ses.duration}</td>
+                    <td>${ses.start}</td>
+                    <td>${ses.end}</td>
+                  </tr>
+                `).join('') || '<tr><td colspan="8" style="text-align:center;">لا توجد جلسات مسجلة</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (state.activeSubTab === 'usage') {
+        box.innerHTML = `
+          <div class="toolbar">
+            <div><strong>السرعة الحالية اللحظية:</strong> ${sub.ip || '172.17.3.241'} • ${sub.mac || '30:07:5C:38:BF:05'}</div>
+            <button class="btn btn-danger btn-sm" onclick="disconnectSubscriber(${sub.id})">قطع الاتصال</button>
+          </div>
+          <div class="chart-box">
+            <canvas id="liveSpeedCanvas" width="600" height="190"></canvas>
+          </div>
+        `;
+        startLiveSpeedCanvas();
+      } else if (state.activeSubTab === 'notifications') {
+        box.innerHTML = `
+          <div class="toolbar">
+            <button class="btn btn-primary btn-sm" onclick="sendSubscriberNotification(${sub.id})">+ إرسال إشعار تذكير</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>العنوان</th><th>نص الإشعار</th><th>النوع</th><th>المرسل</th><th>الحالة</th><th>التاريخ</th></tr></thead>
+              <tbody>
+                ${sub.notifications.map(n => `
+                  <tr>
+                    <td><strong>${n.title}</strong></td>
+                    <td>${n.body}</td>
+                    <td>${n.type}</td>
+                    <td>${n.sender}</td>
+                    <td><span class="badge active">${n.state}</span></td>
+                    <td>${n.date}</td>
+                  </tr>
+                `).join('') || '<tr><td colspan="6" style="text-align:center;">لا توجد إشعارات</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+    }
+
+    function startLiveSpeedCanvas() {
+      const canvas = document.getElementById('liveSpeedCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const downSeries = [1.8, 2.4, 2.1, 3.2, 2.8, 3.6, 2.5, 3.0];
+      const upSeries = [0.6, 0.8, 0.7, 1.1, 0.9, 1.2, 0.8, 1.0];
+
+      const draw = () => {
+        const c = document.getElementById('liveSpeedCanvas');
+        if (!c) return clearInterval(speedChartTimer);
+        const g = c.getContext('2d');
+        g.clearRect(0, 0, c.width, c.height);
+        g.fillStyle = '#ffffff';
+        g.fillRect(0, 0, c.width, c.height);
+
+        const drawLine = (arr, color) => {
+          g.beginPath();
+          g.strokeStyle = color;
+          g.lineWidth = 3;
+          arr.forEach((v, idx) => {
+            const x = 40 + idx * ((c.width - 70) / (arr.length - 1));
+            const y = c.height - 30 - Math.min(v * 28, c.height - 60);
+            if (idx === 0) g.moveTo(x, y);
+            else g.lineTo(x, y);
+          });
+          g.stroke();
+        };
+
+        drawLine(downSeries, '#4f46e5');
+        drawLine(upSeries, '#059669');
+        g.fillStyle = '#0f172a';
+        g.font = 'bold 13px sans-serif';
+        g.fillText(`Download: ${downSeries.at(-1).toFixed(1)} Mbps   |   Upload: ${upSeries.at(-1).toFixed(1)} Mbps`, 16, 22);
+      };
+
+      draw();
+      speedChartTimer = setInterval(() => {
+        downSeries.push(Number((1.2 + Math.random() * 3.8).toFixed(1)));
+        upSeries.push(Number((0.4 + Math.random() * 1.5).toFixed(1)));
+        if (downSeries.length > 10) downSeries.shift();
+        if (upSeries.length > 10) upSeries.shift();
+        draw();
+      }, 1500);
+    }
+
+    function openEditSubModal(id) {
+      populateProfileSelects();
+      const sub = state.subscribers.find(s => s.id === id);
+      if (!sub) return;
+      state.selectedSubscriberId = id;
+      document.getElementById('editSubUser').value = sub.username;
+      document.getElementById('editSubPass').value = sub.password;
+      document.getElementById('editSubProfile').value = sub.profile;
+      document.getElementById('editSubExp').value = sub.expires;
+      document.getElementById('editSubIp').value = sub.ip || '';
+      document.getElementById('editSubDevices').value = sub.devices || 1;
+      openModal('editSubModal');
+    }
+
+    function saveEditedSubscriber() {
+      const sub = state.subscribers.find(s => s.id === state.selectedSubscriberId);
+      if (!sub) return;
+      sub.username = document.getElementById('editSubUser').value.trim() || sub.username;
+      sub.password = document.getElementById('editSubPass').value || sub.password;
+      sub.profile = document.getElementById('editSubProfile').value || sub.profile;
+      sub.expires = document.getElementById('editSubExp').value || sub.expires;
+      sub.ip = document.getElementById('editSubIp').value.trim();
+      sub.devices = Number(document.getElementById('editSubDevices').value || 1);
+      saveState();
+      closeModal('editSubModal');
+      renderSubscriberProfile();
+      renderSubscribersTable();
+      addLog('تعديل حساب', `تم تحديث بيانات الحساب ${sub.username}.`);
+      showToast('تم حفظ التعديلات');
+    }
+
+    function openRenewModal(id) {
+      populateProfileSelects();
+      const sub = state.subscribers.find(s => s.id === id);
+      if (!sub) return;
+      state.selectedSubscriberId = id;
+      const prof = state.profiles.find(p => p.name === sub.profile) || state.profiles[0];
+      document.getElementById('renewProfile').value = sub.profile;
+      document.getElementById('renewMonths').value = 1;
+      document.getElementById('renewPrice').value = prof ? prof.price : 12;
+      document.getElementById('renewDiscount').value = 0;
+      document.getElementById('renewPaid').value = prof ? prof.price : 12;
+      openModal('renewModal');
+    }
+
+    function updateRenewAmount() {
+      const months = Number(document.getElementById('renewMonths').value || 1);
+      const price = Number(document.getElementById('renewPrice').value || 12);
+      const disc = Number(document.getElementById('renewDiscount').value || 0);
+      const net = Math.max(0, months * price - disc);
+      document.getElementById('renewPaid').value = net;
+    }
+
+    function confirmRenew() {
+      const sub = state.subscribers.find(s => s.id === state.selectedSubscriberId);
+      if (!sub) return;
+      const months = Number(document.getElementById('renewMonths').value || 1);
+      const total = Number(document.getElementById('renewPaid').value || 0);
+      const payState = document.getElementById('renewPayState').value;
+      const baseDate = new Date(sub.expires || Date.now());
+      baseDate.setMonth(baseDate.getMonth() + months);
+      sub.expires = baseDate.toISOString().slice(0, 10);
+      sub.status = 'active';
+      sub.profile = document.getElementById('renewProfile').value || sub.profile;
+      if (payState === 'unpaid') sub.debt = Number(sub.debt || 0) + total;
+      sub.invoices.unshift({
+        id: 'INV-' + Math.floor(1000 + Math.random() * 9000),
+        profile: sub.profile,
+        amount: total,
+        paid: payState === 'paid' ? total : 0,
+        state: payState === 'paid' ? 'paid' : 'debt',
+        date: new Date().toISOString().slice(0, 10)
+      });
+      saveState();
+      closeModal('renewModal');
+      renderSubscriberProfile();
+      renderSubscribersTable();
+      renderDashboard();
+      addLog('تجديد اشتراك', `تم تجديد اشتراك ${sub.username} حتى ${sub.expires}.`);
+      showToast('تم تجديد الاشتراك بنجاح');
+    }
+
+    function openTempSpeedModal(id) {
+      state.selectedSubscriberId = id;
+      openModal('tempSpeedModal');
+    }
+
+    function applyTempSpeed() {
+      const sub = state.subscribers.find(s => s.id === state.selectedSubscriberId);
+      if (!sub) return;
+      const h = document.getElementById('tempHours').value;
+      const d = document.getElementById('tempDown').value;
+      const u = document.getElementById('tempUp').value;
+      closeModal('tempSpeedModal');
+      addLog('سرعة مؤقتة', `تطبيق سرعة ${d}/${u} Mbps للمشترك ${sub.username} لمدة ${h} ساعة.`);
+      showToast('تم تطبيق السرعة المؤقتة');
+    }
+
+    function disconnectSubscriber(id) {
+      const sub = state.subscribers.find(s => s.id === id);
+      if (!sub) return;
+      state.onlineSessions = state.onlineSessions.filter(s => s.user !== sub.username);
+      saveState();
+      renderOnlineTable();
+      renderDashboard();
+      addLog('قطع اتصال', `تم قطع اتصال المشترك ${sub.username}.`);
+      showToast(`تم قطع اتصال ${sub.username}`);
+    }
+
+    function adjustBalance(id, mode) {
+      const sub = state.subscribers.find(s => s.id === id);
+      if (!sub) return;
+      if (mode === 'deposit') {
+        sub.balance = Number(sub.balance || 0) + 10;
+        addLog('إيداع', `تم إيداع 10$ في رصيد ${sub.username}.`);
+      } else {
+        sub.balance = Math.max(0, Number(sub.balance || 0) - 10);
+        addLog('سحب', `تم سحب 10$ من رصيد ${sub.username}.`);
+      }
+      saveState();
+      renderSubscriberProfile();
+      showToast('تم تحديث الرصيد');
+    }
+
+    function clearSubscriberSessions(id) {
+      const sub = state.subscribers.find(s => s.id === id);
+      if (!sub) return;
+      sub.sessions = [];
+      saveState();
+      renderSubscriberProfile();
+      addLog('مسح الجلسات', `تم حذف جميع جلسات ${sub.username}.`);
+      showToast('تم حذف جميع الجلسات');
+    }
+
+    function sendSubscriberNotification(id) {
+      const sub = state.subscribers.find(s => s.id === id);
+      if (!sub) return;
+      sub.notifications.unshift({
+        title: 'تذكير باقتراب موعد التجديد',
+        body: `عزيزي ${sub.name}، اشتراكك ينتهي بتاريخ ${sub.expires}.`,
+        type: 'تنبيه',
+        sender: 'admin@goldennet',
+        state: 'مرسل',
+        date: new Date().toISOString().slice(0, 16).replace('T', ' ')
+      });
+      saveState();
+      renderSubscriberProfile();
+      addLog('إشعار', `تم إرسال إشعار إلى ${sub.username}.`);
+      showToast('تم إرسال الإشعار');
+    }
+
+    function printContract(id) {
+      const sub = state.subscribers.find(s => s.id === id);
+      if (!sub) return;
+      const w = window.open('', '_blank');
+      w.document.write(`
+        <html dir="rtl" lang="ar"><head><title>عقد اشتراك - ${sub.name}</title>
+        <style>body{font-family:sans-serif;padding:24px;line-height:1.8;}h2{border-bottom:2px solid #333;padding-bottom:8px;}</style></head>
+        <body>
+          <h2>عقد اشتراك خدمة الإنترنت — Golden Net | غولدن نت</h2>
+          <p><strong>الاسم الكامل:</strong> ${sub.name}</p>
+          <p><strong>اسم المستخدم:</strong> ${sub.username}</p>
+          <p><strong>البروفايل:</strong> ${sub.profile}</p>
+          <p><strong>تاريخ الانتهاء:</strong> ${sub.expires}</p>
+          <p><strong>رقم الجوال:</strong> ${sub.phone || '-'}</p>
+          <button onclick="window.print()">طباعة</button>
+        </body></html>
+      `);
+      w.document.close();
+    }
+
+    function renderOnlineTable() {
+      const ipQ = (document.getElementById('onlineFilterIp')?.value || '').trim();
+      const macQ = (document.getElementById('onlineFilterMac')?.value || '').trim().toLowerCase();
+      const userQ = (document.getElementById('onlineFilterUser')?.value || '').trim().toLowerCase();
+      const limit = Number(document.getElementById('onlinePageSize')?.value || 50);
+
+      const filtered = state.onlineSessions.filter(s =>
+        (!ipQ || s.ip.includes(ipQ)) &&
+        (!macQ || s.mac.toLowerCase().includes(macQ)) &&
+        (!userQ || s.user.toLowerCase().includes(userQ))
+      ).slice(0, limit);
+
+      document.getElementById('onlineCount').textContent = state.onlineSessions.length;
+      document.getElementById('onlineTbody').innerHTML = filtered.map((s, idx) => `
+        <tr>
+          <td><strong>${s.user}</strong></td>
+          <td>${s.mac}</td>
+          <td>${s.ip}</td>
+          <td>${s.nas}</td>
+          <td>${s.iface}</td>
+          <td>${s.usage}</td>
+          <td><span class="badge active">${s.duration}</span></td>
+          <td>${s.start}</td>
+          <td><button class="btn btn-danger btn-sm" onclick="dropOnlineRow(${idx})">فصل</button></td>
+        </tr>
+      `).join('') || '<tr><td colspan="9" style="text-align:center;color:var(--muted);">لا توجد جلسات متصلة مطابقة</td></tr>';
+    }
+
+    function dropOnlineRow(idx) {
+      const removed = state.onlineSessions.splice(idx, 1)[0];
+      saveState();
+      renderOnlineTable();
+      renderDashboard();
+      if (removed) addLog('فصل جلسة', `تم فصل الجلسة ${removed.user} (${removed.ip}).`);
+      showToast('تم فصل الجلسة');
+    }
+
+    function blockAllOnlineSessions() {
+      state.onlineSessions = [];
+      saveState();
+      renderOnlineTable();
+      renderDashboard();
+      addLog('منع الجلسات', 'تم منع وقطع جميع الطلبات والجلسات المتصلة.');
+      showToast('تم منع جميع الجلسات المتصلة');
+    }
+
+    function toggleAutoRefresh() {
+      const btn = document.getElementById('autoRefreshBtn');
+      if (autoRefreshTimer) {
+        clearInterval(autoRefreshTimer);
+        autoRefreshTimer = null;
+        btn.textContent = '🔄 تحديث تلقائي: متوقف';
+      } else {
+        autoRefreshTimer = setInterval(() => {
+          renderOnlineTable();
+          measureTraffic();
+        }, 8000);
+        btn.textContent = '🔄 تحديث تلقائي: تشغيل';
+        showToast('تم تفعيل التحديث التلقائي');
+      }
+    }
+
+    function renderProfilesTable() {
+      document.getElementById('profilesCount').textContent = state.profiles.length;
+      document.getElementById('profilesTbody').innerHTML = state.profiles.map(p => `
+        <tr>
+          <td><strong>${p.name}</strong></td>
+          <td>${p.desc}</td>
+          <td><span class="badge active">↓ ${p.down}M</span> <span class="badge warn">↑ ${p.up}M</span></td>
+          <td>${p.days} يوم</td>
+          <td>${p.price}$</td>
+          <td><button class="btn btn-danger btn-sm" onclick="deleteProfile(${p.id})">حذف</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function openAddProfileModal() {
+      setProfStep(1);
+      openModal('addProfileModal');
+    }
+
+    function setProfStep(step) {
+      [1, 2, 3].forEach(n => {
+        document.getElementById('profStep' + n).style.display = n === step ? 'grid' : 'none';
+        document.getElementById('profStepChip' + n).classList.toggle('active', n === step);
+      });
+    }
+
+    function saveNewProfile() {
+      const name = document.getElementById('newProfName').value.trim();
+      if (!name) return showToast('يرجى إدخال اسم البروفايل');
+      state.profiles.push({
+        id: Date.now(),
+        name,
+        desc: document.getElementById('newProfDesc').value.trim() || 'بروفايل شبكة',
+        price: Number(document.getElementById('newProfPrice').value || 15),
+        down: Number(document.getElementById('newProfDown').value || 5),
+        up: Number(document.getElementById('newProfUp').value || 5),
+        days: Number(document.getElementById('newProfDays').value || 30),
+        pool: document.getElementById('newProfPool').value.trim() || 'pool-pppoe',
+        type: document.getElementById('newProfType').value
+      });
+      saveState();
+      closeModal('addProfileModal');
+      renderProfilesTable();
+      populateProfileSelects();
+      renderDashboard();
+      addLog('بروفايل جديد', `تمت إضافة البروفايل ${name}.`);
+      showToast('تمت إضافة البروفايل');
+    }
+
+    function deleteProfile(id) {
+      state.profiles = state.profiles.filter(p => p.id !== id);
+      saveState();
+      renderProfilesTable();
+      populateProfileSelects();
+      showToast('تم حذف البروفايل');
+    }
+
+    function runTroubleshoot() {
+      const out = document.getElementById('troubleshootOutput');
+      out.innerHTML = `
+        <strong>نتيجة الفحص الفوري:</strong><br/>
+        • حالة الراوتر (${state.router.model}): المعالج ${state.router.cpu}، الحرارة ${state.router.temp}، الفولت ${state.router.voltage}.<br/>
+        • الجلسات المتصلة حالياً: ${state.onlineSessions.length} جلسة.<br/>
+        • الربط مع MikroTik API: ${state.mikrotik.connected ? 'متصل عبر ' + state.mikrotik.host : 'بانتظار ربط Backend API (' + state.mikrotik.host + ')'}.
+      `;
+      addLog('فحص الشبكة', 'تم تشغيل أداة البحث عن المشاكل.');
+      showToast('اكتمل فحص الشبكة');
+    }
+
+    function cutBroadcast() {
+      addLog('قطع البث', 'تم إرسال أمر قطع البث الطارئ للمشتركين.');
+      showToast('تم تنفيذ أمر قطع البث');
+    }
+
+    function sendWhatsappAlert() {
+      const phone = document.getElementById('waPhone').value.trim();
+      const msg = document.getElementById('waMessage').value.trim();
+      if (!phone) return showToast('أدخل رقم الجوال أولاً');
+      const clean = phone.replace(/[^\d]/g, '');
+      window.open(`https://wa.me/${clean}?text=${encodeURIComponent(msg)}`, '_blank');
+      closeModal('whatsappModal');
+      addLog('واتساب', `تم فتح محادثة واتساب للرقم ${phone}.`);
+    }
+
+    function renderLogs() {
+      document.getElementById('logsTbody').innerHTML = state.logs.map(l => `
+        <tr>
+          <td>${l.time}</td>
+          <td><span class="badge warn">${l.type}</span></td>
+          <td>${l.detail}</td>
+        </tr>
+      `).join('');
+    }
+
+    function clearLogs() {
+      state.logs = [];
+      saveState();
+      renderLogs();
+      showToast('تم مسح السجل');
+    }
+
+    function saveCurrentFilters() {
+      saveState();
+      showToast('تم حفظ الفلاتر والإعدادات');
+    }
+
+    function exportSubscribersCSV() {
+      const rows = [['الاسم', 'المستخدم', 'البروفايل', 'الحالة', 'الجوال', 'الانتهاء', 'IP', 'الديون']];
+      state.subscribers.forEach(s => rows.push([s.name, s.username, s.profile, s.status, s.phone, s.expires, s.ip, s.debt]));
+      const csv = '\uFEFF' + rows.map(r => r.map(c => `"${String(c || '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'golden-net-subscribers.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('تم تصدير ملف CSV');
+    }
+
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `golden-net-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      addLog('نسخة احتياطية', 'تم تصدير ملف النسخة الاحتياطية JSON.');
+      showToast('تم تصدير النسخة الاحتياطية');
+    }
+
+    function importBackupJSON(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          state = { ...structuredClone(defaultState), ...parsed };
+          saveState();
+          renderDashboard();
+          renderSubscribersTable();
+          renderOnlineTable();
+          renderProfilesTable();
+          renderLogs();
+          closeModal('backupModal');
+          showToast('تمت استعادة البيانات بنجاح');
+        } catch {
+          showToast('ملف JSON غير صالح');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function saveMikrotikSettings() {
+      state.mikrotik.apiUrl = document.getElementById('mtApiUrl').value.trim();
+      state.mikrotik.host = document.getElementById('mtHost').value.trim() || '172.17.2.1';
+      state.mikrotik.port = Number(document.getElementById('mtPort').value || 8728);
+      state.mikrotik.user = document.getElementById('mtUser').value.trim();
+      saveState();
+      closeModal('mikrotikModal');
+      addLog('MikroTik', `تم حفظ إعدادات الربط (${state.mikrotik.host}:${state.mikrotik.port}).`);
+      showToast('تم حفظ إعدادات MikroTik');
+    }
+
+    async function testMikrotikConnection() {
+      const apiUrl = document.getElementById('mtApiUrl').value.trim();
+      if (!apiUrl) {
+        state.mikrotik.connected = false;
+        document.getElementById('connectionBadge').textContent = 'وضع محلي • أدخل رابط Backend API للربط الحي';
+        showToast('أدخل رابط Backend API أولاً لاختبار الاتصال الفعلي');
+        return;
+      }
+      try {
+        const res = await fetch(apiUrl.replace(/\/$/, '') + '/api/mikrotik/status');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (data.router) Object.assign(state.router, data.router);
+        if (Array.isArray(data.onlineSessions)) state.onlineSessions = data.onlineSessions;
+        state.mikrotik.connected = true;
+        document.getElementById('connectionBadge').textContent = `متصل بالسيرفر • ${state.mikrotik.host}`;
+        saveState();
+        renderDashboard();
+        renderOnlineTable();
+        showToast('تم الاتصال وسحب البيانات من السيرفر بنجاح');
+      } catch {
+        state.mikrotik.connected = false;
+        document.getElementById('connectionBadge').textContent = 'وضع محلي • تعذر الوصول للسيرفر حالياً';
+        showToast('تعذر الاتصال بالـ Backend API، تأكد من الرابط وCORS');
+      }
+    }
+
+    document.getElementById('mtApiUrl').value = state.mikrotik.apiUrl || '';
+    document.getElementById('mtHost').value = state.mikrotik.host || '';
+    document.getElementById('mtPort').value = state.mikrotik.port || 8728;
+    document.getElementById('mtUser').value = state.mikrotik.user || '';
+    document.getElementById('branchSelect').value = state.branch;
+    document.getElementById('activeBranchLabel').textContent = state.branch;
+
+    renderDashboard();
+    renderSubscribersTable();
+    renderOnlineTable();
+    renderProfilesTable();
+    renderLogs();
+  </script>
+</body>
+</html>
